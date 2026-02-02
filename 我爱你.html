@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envelope Letter</title>
+
+<style>
+body {
+  margin: 0;
+  background: #1b1b1b;
+  font-family: Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  min-height: 100vh;
+}
+
+/* ENVELOPE */
+.envelope-wrapper {
+  width: 90vw;
+  max-width: 360px;
+  position: relative;
+  margin-bottom: 50px;
+}
+
+.envelope {
+  width: 100%;
+  height: 220px;
+  background: #6b2b2b;
+  border-radius: 12px;
+  position: relative;
+  transition: height 0.8s ease;
+  display: flex;
+  justify-content: center;
+}
+
+/* FLAP — FIX: disable pointer events */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: #5a2323;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  z-index: 2;
+  pointer-events: none; /* ✅ CRITICAL FIX FOR iOS */
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* HEART */
+.lock-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 42px;
+  z-index: 10;
+  cursor: pointer;
+  animation: wiggle 1.4s infinite;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
+}
+
+.lock-heart::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+}
+
+/* WIGGLE */
+@keyframes wiggle {
+  0%,100% { transform: translate(-50%, -50%) rotate(0) }
+  25% { transform: translate(-50%, -50%) rotate(-8deg) }
+  75% { transform: translate(-50%, -50%) rotate(8deg) }
+}
+
+/* PAPER */
+.paper {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  background: #f3ead7;
+  border-radius: 6px;
+  padding: 28px 24px 28px 36px;
+  opacity: 0;
+  z-index: 3;
+  transition: all 0.8s cubic-bezier(.25,1.5,.5,1);
+  box-shadow: inset 0 0 20px rgba(0,0,0,.1);
+
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 28px,
+      rgba(0,0,0,0.05) 28px,
+      rgba(0,0,0,0.05) 29px
+    );
+}
+
+/* HOLES — straight down to bottom */
+.paper::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+  background:
+    radial-gradient(circle, #fff 3px, transparent 4px);
+  background-size: 8px 28px;
+  background-repeat: repeat-y;
+}
+
+.envelope.open .paper {
+  opacity: 1;
+  transform: translateY(20px);
+}
+
+.envelope.open {
+  height: auto;
+  min-height: 700px;
+}
+
+/* TEXT */
+.paper-date {
+  font-size: 13px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.paper-content {
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #2c2c2c;
+  white-space: pre-wrap;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.button {
+  width: 90px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.4);
+  background: transparent;
+  color: #ff9aa2;
+  font-size: 16px;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  bottom: 90px;
+  background: #000;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .3s;
+}
+
+.popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-wrapper">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="lock-heart" id="openBtn">❤️</div>
+
+    <div class="paper">
+      <div class="paper-date">
+        <span>February 02, 2026</span>
+        <span>8:18am</span>
+      </div>
+      <div class="paper-content">
+Happy monthsary. Honestly love, hindi ko inexpect na magiging ganito ka special yung tayo love. Alam ko na hindi laging madali yung situation natin love, pero pinipili pa rin natin magmahal palagi love. Kahit may mga bawal at hadlang, hindi nun nababago yung nararamdaman ko para sayo love. Thank you love kasi hindi ka napapagod umintindi at mag stay kahit minsan magulo lahat love. Sa totoo lang, ang gaan ng life kapag kasama kita love. Yung simpleng chats natin, tawanan, at kulitan, enough na para sumaya buong araw ko love. Hindi ko alam kung hanggang saan tayo dadalhin ng panahon, pero sure ako na totoo yung love ko para sayo. Andito lang ako love, tahimik na nagmamahal at patuloy na pinipili ka. Kahit hindi perfect yung mundo sa paligid natin, you make everything feel better love. Salamat kasi ikaw yung pahinga ko kapag pagod na ako love mahal na mahal kita assss innnn. Ingat ka palagi ha. I just want you happy and okay palagi love. Proud ako sayo sa lahat ng ginagawa mo kahit maliit man yan. Kahit anong mangyari ikaw pa rin yung favorite person ko love.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="buttons">
+  <button class="button" onclick="showPopup('Ako yung kakampi mo kahit kinakalaban nila tayo')">Click Me</button>
+  <button class="button" onclick="showPopup('I love you, love.')">Click Me</button>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+const openBtn = document.getElementById("openBtn");
+const envelope = document.getElementById("envelope");
+const popup = document.getElementById("popup");
+
+/* ✅ iOS FIX: touchstart + click */
+function openEnvelope() {
+  envelope.classList.add("open");
+  openBtn.style.display = "none";
+}
+
+openBtn.addEventListener("click", openEnvelope);
+openBtn.addEventListener("touchstart", openEnvelope, { passive: true });
+
+function showPopup(text){
+  popup.textContent = text;
+  popup.classList.add("show");
+  setTimeout(() => popup.classList.remove("show"), 2500);
+}
+</script>
+
+</body>
+</html>
